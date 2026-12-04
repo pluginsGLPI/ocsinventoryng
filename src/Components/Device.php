@@ -42,6 +42,7 @@ use DeviceProcessor;
 use DeviceSoundCard;
 use Dropdown;
 use GlpiPlugin\Ocsinventoryng\OcsProcess;
+use Item_Devices;
 use Toolbox;
 
 if (!defined('GLPI_ROOT')) {
@@ -59,11 +60,11 @@ class Device
     /**
      * Import the devices for a computer
      *
-     * @param integer $devicetype device type
+     * @param string  $devicetype device link itemtype (Item_DeviceMemory...)
      * @param array   $ocsComputer
      * @param array   $params (computers_id, entities_id, cfg_ocs, params_devices)
      */
-    public static function updateDevices($devicetype, $ocsComputer, $params)
+    public static function updateDevices(string $devicetype, $ocsComputer, $params)
     {
 
         $computers_id = $params['computers_id'];
@@ -72,13 +73,13 @@ class Device
         $ocs_db_utf8  = $params['cfg_ocs']['ocs_db_utf8'];
         $force        = $params['force'];
 
-        $uninstall_history = 0;
+        $uninstall_history = false;
         if ($cfg_ocs['dohistory'] == 1 && ($cfg_ocs['history_devices'] == 1 || $cfg_ocs['history_devices'] == 3)) {
-            $uninstall_history = 1;
+            $uninstall_history = true;
         }
-        $install_history = 0;
+        $install_history = false;
         if ($cfg_ocs['dohistory'] == 1 && ($cfg_ocs['history_devices'] == 1 || $cfg_ocs['history_devices'] == 2)) {
-            $install_history = 1;
+            $install_history = true;
         }
 
         switch ($devicetype) {
@@ -782,18 +783,22 @@ class Device
      * Delete old devices settings
      *
      * @param $glpi_computers_id integer : glpi computer id.
-     * @param $itemtype integer : device type identifier.
+     * @param $itemtype string : device link itemtype (Item_DeviceMemory...).
      *
-     * @param $history
+     * @param $history bool : keep the deletion in the history.
      *
      * @return void .
      */
     public static function resetDevices($glpi_computers_id, $itemtype, $history)
     {
+        // A device link only: the class is instantiated
+        if (!is_a($itemtype, Item_Devices::class, true)) {
+            return;
+        }
 
         $item = new $itemtype();
         $item->deleteByCriteria(['items_id'   => $glpi_computers_id,
             'itemtype'   => 'Computer',
-            'is_dynamic' => 1], 1, $history);
+            'is_dynamic' => 1], true, $history);
     }
 }

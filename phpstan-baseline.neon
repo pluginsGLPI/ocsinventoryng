@@ -241,12 +241,6 @@ parameters:
 			path: src/Components/Customapp.php
 
 		-
-			message: '#^Instantiating an object from an unrestricted dynamic string is forbidden \(see https\://github\.com/glpi\-project/phpstan\-glpi\?tab\=readme\-ov\-file\#forbiddynamicinstantiationrule\)\.$#'
-			identifier: glpi.forbidDynamicInstantiation
-			count: 15
-			path: src/Components/Device.php
-
-		-
 			message: '#^You should not use the `die` function\. It prevents the execution of post\-request/post\-command routines\.$#'
 			identifier: glpi.forbidExit
 			count: 1
@@ -1738,12 +1732,6 @@ parameters:
 			message: '#^Parameter \#1 \$checkitem \(null\) of method GlpiPlugin\\Ocsinventoryng\\OcsProcess\:\:getSpecificMassiveActions\(\) should be compatible with parameter \$checkitem \(CommonDBTM\) of method CommonDBTM\:\:getSpecificMassiveActions\(\)$#'
 			identifier: method.childParameterType
 			count: 1
-			path: src/OcsProcess.php
-
-		-
-			message: '#^Parameter \#1 \$devicetype of static method GlpiPlugin\\Ocsinventoryng\\Components\\Device\:\:updateDevices\(\) expects int, string given\.$#'
-			identifier: argument.type
-			count: 13
 			path: src/OcsProcess.php
 
 		-
